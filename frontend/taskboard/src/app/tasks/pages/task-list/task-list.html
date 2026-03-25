@@ -1,0 +1,94 @@
+<section class="task-list">
+  <h2>Task List</h2>
+  <div class="row g-3 align-items-end mb-3">
+    <div class="col-12 col-md-3">
+      <label class="form-label" for="statusFilter">Status</label>
+      <select
+        id="statusFilter"
+        class="form-select"
+        [value]="statusFilter"
+        (change)="statusFilter = $any($event.target).value"
+      >
+        <option value="all">All</option>
+        <option value="done">Done</option>
+        <option value="undone">Not done</option>
+      </select>
+    </div>
+    <div class="col-12 col-md-3">
+      <label class="form-label" for="priorityFilter">Priority</label>
+      <select
+        id="priorityFilter"
+        class="form-select"
+        [value]="priorityFilter"
+        (change)="priorityFilter = $any($event.target).value"
+      >
+        <option value="all">All</option>
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+    </div>
+    <div class="col-12 col-md-3">
+      <label class="form-label" for="search">Search</label>
+      <input
+        id="search"
+        class="form-control"
+        type="text"
+        placeholder="Search by title"
+        [value]="searchTerm"
+        (input)="searchTerm = $any($event.target).value"
+      />
+    </div>
+    <div class="col-12 col-md-3">
+      <label class="form-label" for="sortBy">Sort</label>
+      <select
+        id="sortBy"
+        class="form-select"
+        [value]="sortBy"
+        (change)="sortBy = $any($event.target).value"
+      >
+        <option value="createdAt">Created Date</option>
+        <option value="priority">Priority</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Created</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let task of filteredTasks">
+          <td>
+            <div class="fw-semibold">{{ task.title }}</div>
+            <div class="text-muted small">{{ descriptionSnippet(task) }}</div>
+          </td>
+          <td>
+            <span class="badge bg-secondary">{{ priorityLabel(task.priority) }}</span>
+          </td>
+          <td>
+            <span>{{ task.done ? 'Done' : 'Not done' }}</span>
+          </td>
+          <td>
+            <span *ngIf="task.createdAt; else noDate">{{ task.createdAt | date: 'mediumDate' }}</span>
+            <ng-template #noDate>—</ng-template>
+          </td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-primary me-2" [routerLink]="['/tasks', task.id]">Edit</a>
+            <button class="btn btn-sm btn-outline-danger" type="button" (click)="onDelete(task)">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="filteredTasks.length === 0">
+          <td colspan="5" class="text-center text-muted">No tasks found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
