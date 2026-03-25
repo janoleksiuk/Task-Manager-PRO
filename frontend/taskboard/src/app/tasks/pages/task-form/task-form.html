@@ -1,0 +1,56 @@
+<section class="task-form">
+  <h2>{{ isEditMode ? 'Edit Task' : 'Add Task' }}</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="mb-3">
+      <label class="form-label" for="title">Title</label>
+      <input id="title" class="form-control" type="text" formControlName="title" />
+      <div class="text-danger" *ngIf="form.controls.title.touched && form.controls.title.errors?.['required']">
+        Title is required.
+      </div>
+      <div class="text-danger" *ngIf="form.controls.title.touched && form.controls.title.errors?.['minlength']">
+        Title must be at least 3 characters.
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-12 col-md-4 mb-3">
+        <label class="form-label" for="priority">Priority</label>
+        <select id="priority" class="form-select" formControlName="priority">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+      <div class="col-12 col-md-4 mb-3">
+        <label class="form-label" for="tags">Tags (comma-separated)</label>
+        <input id="tags" class="form-control" type="text" formControlName="tags" />
+      </div>
+      <div class="col-12 col-md-4 mb-3 d-flex align-items-center">
+        <div class="form-check mt-4">
+          <input id="done" class="form-check-input" type="checkbox" formControlName="done" />
+          <label class="form-check-label" for="done">Done</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="descriptionHtml">Description</label>
+      <quill-editor
+        id="descriptionHtml"
+        formControlName="descriptionHtml"
+        [modules]="quillModules"
+        [styles]="{ height: '180px' }"
+      ></quill-editor>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Preview</label>
+      <!-- Preview uses innerHTML without sanitization for lab purposes. -->
+      <div class="border rounded p-3 bg-light" [innerHTML]="form.value.descriptionHtml"></div>
+    </div>
+
+    <button class="btn btn-primary" type="submit" [disabled]="form.invalid">
+      {{ isEditMode ? 'Update' : 'Save' }}
+    </button>
+  </form>
+</section>

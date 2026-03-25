@@ -1,0 +1,24 @@
+<header class="navbar navbar-expand-lg navbar-dark bg-primary">
+ <div class="container">
+ <a class="navbar-brand" [routerLink]="auth.isLoggedIn() ? '/tasks' : '/login'">Task Manager PRO</a>
+ <nav class="navbar-nav ms-auto">
+ <a class="nav-link" routerLink="/login" *ngIf="!auth.isLoggedIn()">Sign in</a>
+ <a class="nav-link" routerLink="/tasks" *ngIf="auth.isLoggedIn()">Tasks</a>
+ <a class="nav-link" routerLink="/tasks/new" *ngIf="auth.isLoggedIn()">Add Task</a>
+ <button
+  class="btn btn-outline-light ms-2"
+  type="button"
+  (click)="logout()"
+  *ngIf="auth.isLoggedIn()"
+ >
+  Sign out
+ </button>
+ </nav>
+ </div>
+</header>
+<main class="container mt-4">
+ <router-outlet></router-outlet>
+</main>
+<footer>
+ <p>IWW Lab 2026 - Jan Oleksiuk</p>
+</footer>
